@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental - Conhecimentos Gerais FURB/SC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            background-color: #1e3c72;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background-color: #2a5298;
+        }
+        
+        .nav-btn.active {
+            background-color: #4a7c59;
+        }
+        
+        .topics-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .topic-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        
+        .topic-header {
+            padding: 15px 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .topic-header::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .topic-card.active .topic-header::after {
+            transform: rotate(45deg);
+        }
+        
+        .topic-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .topic-card.active .topic-content {
+            max-height: 5000px;
+            padding: 20px;
+        }
+        
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 20px;
+        }
+        
+        .question {
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .question:hover {
+            background-color: #f0f0f0;
+            border-color: #c0c0c0;
+        }
+        
+        .question.active {
+            background-color: #e8f4f8;
+            border-color: #1e3c72;
+        }
+        
+        .question-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: #1e3c72;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .options {
+            margin-top: 10px;
+            padding-left: 10px;
+            display: none;
+        }
+        
+        .question.active .options {
+            display: block;
+        }
+        
+        .option {
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .correct {
+            background-color: #e8f5e9;
+            border-left: 3px solid #4caf50;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            background-color: #1e3c72;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0 5px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2a5298;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .progress-bar {
+            height: 5px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #4caf50;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 768px) {
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+        }
+        
+        .search-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        #search {
+            padding: 10px 15px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .highlight {
+            background-color: yellow;
+            padding: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mapa Mental - Conhecimentos Gerais</h1>
+            <p class="subtitle">Questões para Concurso FURB/SC - Com Respostas Indicadas</p>
+            <div class="stats">
+                <div class="stat-item">6 Tópicos Principais</div>
+                <div class="stat-item">120 Questões Completas</div>
+                <div class="stat-item">Respostas Corretas Indicadas</div>
+            </div>
+        </header>
+        
+        <div class="search-container">
+            <input type="text" id="search" placeholder="Pesquisar questões...">
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-btn active" data-topic="all">Todos os Tópicos</button>
+            <button class="nav-btn" data-topic="topic1">Fundamentos Legais</button>
+            <button class="nav-btn" data-topic="topic2">Currículos</button>
+            <button class="nav-btn" data-topic="topic3">Gestão Democrática</button>
+            <button class="nav-btn" data-topic="topic4">Tecnologias</button>
+            <button class="nav-btn" data-topic="topic5">Diversidade</button>
+            <button class="nav-btn" data-topic="topic6">Contextos</button>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="controls">
+            <button id="expand-all">Expandir Todos</button>
+            <button id="collapse-all">Recolher Todos</button>
+            <button id="show-answers">Mostrar Respostas</button>
+            <button id="hide-answers">Ocultar Respostas</button>
+        </div>
+        
+        <div class="topics-container">
+            <!-- Tópico 1 - Fundamentos Legais -->
+            <div class="topic-card active" id="topic1">
+                <div class="topic-header" style="background-color: #1e3c72;">
+                    Fundamentos Legais e Normativos da Educação
+                    <span class="question-count">20 questões</span>
+                </div>
+                <div class="topic-content">
+                    <div class="questions-grid">
+                        <!-- Questões 1-5 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">1</span>
+                                A Lei de Diretrizes e Bases da Educação Nacional (LDB) estabelece que a educação básica tem por finalidades:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Desenvolver o educando, assegurar-lhe a formação comum indispensável e prepará-lo para o exercício da cidadania</div>
+                                <div class="option correct">b) Desenvolver o educando, assegurar-lhe a formação comum indispensável e prepará-lo para o exercício da cidadania, fornecer-lhe meios para progredir no trabalho e em estudos posteriores</div>
+                                <div class="option">c) Preparar para o mercado de trabalho e desenvolver habilidades técnicas específicas</div>
+                                <div class="option">d) Garantir o acesso à educação superior e formar profissionais especializados</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">2</span>
+                                Segundo a LDB, a educação escolar compõe-se de:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Educação básica e educação superior</div>
+                                <div class="option correct">b) Educação básica, formada pela educação infantil, ensino fundamental e ensino médio, e educação superior</div>
+                                <div class="option">c) Educação infantil, ensino fundamental, ensino médio e educação profissional</div>
+                                <div class="option">d) Educação regular e educação especial</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">3</span>
+                                O Plano Nacional de Educação (PNE) tem vigência de:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) 5 anos</div>
+                                <div class="option">b) 8 anos</div>
+                                <div class="option correct">c) 10 anos</div>
+                                <div class="option">d) 12 anos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">4</span>
+                                De acordo com o Estatuto da Criança e do Adolescente (ECA), é considerado criança a pessoa:
+                            </div>
+                            <div class="options">
+                                <div class="option correct">a) Até 12 anos de idade incompletos</div>
+                                <div class="option">b) Até 14 anos de idade incompletos</div>
+                                <div class="option">c) Até 10 anos de idade incompletos</div>
+                                <div class="option">d) Até 16 anos de idade incompletos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">5</span>
+                                A Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva tem como objetivo:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Garantir atendimento educacional especializado substitutivo ao ensino regular</div>
+                                <div class="option correct">b) Assegurar a inclusão escolar de alunos com deficiência, transtornos globais do desenvolvimento e altas habilidades/superdotação</div>
+                                <div class="option">c) Manter escolas especiais para atendimento especializado</div>
+                                <div class="option">d) Oferecer educação separada para alunos com necessidades especiais</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 6-10 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">6</span>
+                                As Diretrizes Curriculares Nacionais para a Educação Básica estabelecem que os currículos devem:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Ser uniformes em todo o território nacional</div>
+                                <div class="option">b) Priorizar apenas os conteúdos disciplinares tradicionais</div>
+                                <div class="option correct">c) Articular-se com as dimensões do trabalho, da ciência, da tecnologia e da cultura</div>
+                                <div class="option">d) Ser definidos exclusivamente pelas escolas, sem orientação nacional</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">7</span>
+                                Segundo a LDB, a educação infantil tem como finalidade:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Desenvolver a capacidade de aprendizagem, tendo em vista a aquisição de conhecimentos e habilidades</div>
+                                <div class="option correct">b) O desenvolvimento integral da criança de até 5 anos, em seus aspectos físico, psicológico, intelectual e social</div>
+                                <div class="option">c) Preparar para o ingresso no ensino fundamental</div>
+                                <div class="option">d) Oferecer cuidados básicos de saúde e alimentação</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">8</span>
+                                O direito à educação, na Constituição Federal, é considerado:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Um direito social</div>
+                                <div class="option correct">b) Um direito de todos e dever do Estado e da família</div>
+                                <div class="option">c) Um direito individual e coletivo</div>
+                                <div class="option">d) Um direito humano fundamental, mas não um dever do Estado</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">9</span>
+                                A LDB estabelece que os estabelecimentos de ensino devem:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Oferecer apenas o ensino regular</div>
+                                <div class="option">b) Ter liberdade para definir seus currículos sem qualquer orientação</div>
+                                <div class="option correct">c) Elaborar e executar sua proposta pedagógica</div>
+                                <div class="option">d) Seguir rigidamente os currículos nacionais sem adaptações</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">10</span>
+                                O ECA estabelece que é dever do Estado assegurar à criança e ao adolescente:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas o acesso à escola</div>
+                                <div class="option">b) Educação fundamental obrigatória e gratuita</div>
+                                <div class="option correct">c) Ensino fundamental, obrigatório e gratuito, inclusive para os que a ele não tiveram acesso na idade própria</div>
+                                <div class="option">d) Educação básica completa, da infantil ao médio</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 11-15 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">11</span>
+                                A LDB estabelece que a educação básica tem por finalidades desenvolver o educando, assegurar-lhe a formação comum indispensável e:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Prepará-lo exclusivamente para o mercado de trabalho</div>
+                                <div class="option correct">b) Prepará-lo para o exercício da cidadania e fornecer-lhe meios para progredir no trabalho e em estudos posteriores</div>
+                                <div class="option">c) Garantir seu ingresso no ensino superior</div>
+                                <div class="option">d) Desenvolver apenas suas habilidades cognitivas</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">12</span>
+                                De acordo com a LDB, a educação escolar compõe-se de:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Educação infantil, ensino fundamental e ensino médio</div>
+                                <div class="option correct">b) Educação básica e educação superior</div>
+                                <div class="option">c) Educação regular e educação especial</div>
+                                <div class="option">d) Educação formal e educação não formal</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">13</span>
+                                O Plano Nacional de Educação (PNE) tem vigência:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Quadrienal</div>
+                                <div class="option">b) Sexenal</div>
+                                <div class="option correct">c) Decenal</div>
+                                <div class="option">d) Oitonal</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">14</span>
+                                Conforme o ECA, é considerado adolescente a pessoa:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Entre 10 e 16 anos de idade</div>
+                                <div class="option correct">b) Entre 12 e 18 anos de idade</div>
+                                <div class="option">c) Entre 14 e 21 anos de idade</div>
+                                <div class="option">d) Entre 15 e 18 anos de idade</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">15</span>
+                                A Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva tem como objetivo:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Manter escolas especiais para atendimento especializado</div>
+                                <div class="option correct">b) Assegurar a inclusão escolar de alunos com deficiência, transtornos globais do desenvolvimento e altas habilidades/superdotação</div>
+                                <div class="option">c) Garantir atendimento educacional especializado substitutivo ao ensino regular</div>
+                                <div class="option">d) Oferecer educação separada para alunos com necessidades especiais</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 16-20 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">16</span>
+                                As Diretrizes Curriculares Nacionais para a Educação Básica estabelecem que os currículos devem:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Ser uniformes em todo o território nacional</div>
+                                <div class="option">b) Priorizar apenas os conteúdos disciplinares tradicionais</div>
+                                <div class="option correct">c) Articular-se com as dimensões do trabalho, da ciência, da tecnologia e da cultura</div>
+                                <div class="option">d) Ser definidos exclusivamente pelas escolas, sem orientação nacional</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">17</span>
+                                Segundo a LDB, a educação infantil tem como finalidade:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Desenvolver a capacidade de aprendizagem, tendo em vista a aquisição de conhecimentos e habilidades</div>
+                                <div class="option correct">b) O desenvolvimento integral da criança de até 5 anos, em seus aspectos físico, psicológico, intelectual e social</div>
+                                <div class="option">c) Preparar para o ingresso no ensino fundamental</div>
+                                <div class="option">d) Oferecer cuidados básicos de saúde e alimentação</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">18</span>
+                                O direito à educação, na Constituição Federal, é considerado:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Um direito social</div>
+                                <div class="option correct">b) Um direito de todos e dever do Estado e da família</div>
+                                <div class="option">c) Um direito individual e coletivo</div>
+                                <div class="option">d) Um direito humano fundamental, mas não um dever do Estado</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">19</span>
+                                A LDB estabelece que os estabelecimentos de ensino devem:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Oferecer apenas o ensino regular</div>
+                                <div class="option">b) Ter liberdade para definir seus currículos sem qualquer orientação</div>
+                                <div class="option correct">c) Elaborar e executar sua proposta pedagógica</div>
+                                <div class="option">d) Seguir rigidamente os currículos nacionais sem adaptações</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">20</span>
+                                O ECA estabelece que é dever do Estado assegurar à criança e ao adolescente:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas o acesso à escola</div>
+                                <div class="option">b) Educação fundamental obrigatória e gratuita</div>
+                                <div class="option correct">c) Ensino fundamental, obrigatório e gratuito, inclusive para os que a ele não tiveram acesso na idade própria</div>
+                                <div class="option">d) Educação básica completa, da infantil ao médio</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tópico 2 - Currículos -->
+            <div class="topic-card" id="topic2">
+                <div class="topic-header" style="background-color: #2a5298;">
+                    Currículos e Documentos Orientadores
+                    <span class="question-count">20 questões</span>
+                </div>
+                <div class="topic-content">
+                    <div class="questions-grid">
+                        <!-- Questões 1-5 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">1</span>
+                                A Base Nacional Comum Curricular (BNCC) estabelece:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Um currículo único para todo o país</div>
+                                <div class="option correct">b) Diretrizes que orientam a construção dos currículos das redes de ensino</div>
+                                <div class="option">c) Conteúdos obrigatórios sem flexibilidade</div>
+                                <div class="option">d) Apenas os conteúdos de Português e Matemática</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">2</span>
+                                As competências gerais da BNCC são:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) 5 competências específicas para cada área do conhecimento</div>
+                                <div class="option correct">b) 10 competências que devem ser desenvolvidas ao longo da educação básica</div>
+                                <div class="option">c) Habilidades técnicas para o mercado de trabalho</div>
+                                <div class="option">d) Conteúdos mínimos para cada ano escolar</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">3</span>
+                                A Proposta Curricular de Santa Catarina tem como eixos estruturantes:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Conteúdos disciplinares tradicionais</div>
+                                <div class="option">b) Apenas as competências da BNCC</div>
+                                <div class="option correct">c) Interdisciplinaridade, contextualização e diversidade</div>
+                                <div class="option">d) Exclusivamente as avaliações externas</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">4</span>
+                                A articulação curricular entre etapas e modalidades de ensino visa:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Uniformizar os conteúdos em todos os níveis</div>
+                                <div class="option correct">b) Garantir a progressão e continuidade da aprendizagem</div>
+                                <div class="option">c) Eliminar as diferenças entre as modalidades</div>
+                                <div class="option">d) Reduzir a carga horária dos estudantes</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">5</span>
+                                A BNCC está organizada em:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas por disciplinas escolares</div>
+                                <div class="option correct">b) Competências, habilidades e objetos de conhecimento</div>
+                                <div class="option">c) Conteúdos mínimos por série</div>
+                                <div class="option">d) Avaliações padronizadas</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 6-10 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">6</span>
+                                A integração curricular proposta pela BNCC busca:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Eliminar as disciplinas tradicionais</div>
+                                <div class="option correct">b) Promover a articulação entre as diferentes áreas do conhecimento</div>
+                                <div class="option">c) Reduzir o número de componentes curriculares</div>
+                                <div class="option">d) Priorizar apenas Português e Matemática</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">7</span>
+                                A Proposta Curricular de Santa Catarina fundamenta-se em pressupostos:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Exclusivamente técnicos e conteudistas</div>
+                                <div class="option correct">b) Teóricos que consideram a diversidade e a realidade catarinense</div>
+                                <div class="option">c) Que priorizam apenas as avaliações em larga escala</div>
+                                <div class="option">d) Que desconsideram a BNCC</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">8</span>
+                                As áreas de conhecimento na BNCC são:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Português, Matemática, Ciências, História e Geografia</div>
+                                <div class="option correct">b) Linguagens, Matemática, Ciências da Natureza, Ciências Humanas e Ensino Religioso</div>
+                                <div class="option">c) Apenas as disciplinas obrigatórias</div>
+                                <div class="option">d) Conteúdos básicos e conteúdos complementares</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">9</span>
+                                A articulação entre a BNCC e a Proposta Curricular de Santa Catarina deve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Ignorar as especificidades locais</div>
+                                <div class="option">b) Copiar integralmente a BNCC</div>
+                                <div class="option correct">c) Considerar as características regionais e as diretrizes nacionais</div>
+                                <div class="option">d) Manter currículos independentes e desconexos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">10</span>
+                                Os documentos orientadores curriculares devem ser:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Estáticos e imutáveis</div>
+                                <div class="option correct">b) Dinâmicos e passíveis de revisão</div>
+                                <div class="option">c) Aplicados sem considerar o contexto escolar</div>
+                                <div class="option">d) Utilizados apenas pelos gestores educacionais</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 11-15 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">11</span>
+                                A BNCC para o Ensino Médio está organizada em:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Disciplinas tradicionais</div>
+                                <div class="option correct">b) Itinerários formativos e áreas do conhecimento</div>
+                                <div class="option">c) Conteúdos mínimos obrigatórios</div>
+                                <div class="option">d) Módulos independentes</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">12</span>
+                                A Proposta Curricular de Santa Catarina considera como princípio fundamental:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A padronização do ensino em todo o estado</div>
+                                <div class="option correct">b) O respeito à diversidade cultural regional</div>
+                                <div class="option">c) A priorização exclusiva de conteúdos acadêmicos</div>
+                                <div class="option">d) A eliminação de componentes curriculares tradicionais</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">13</span>
+                                A articulação entre etapas de ensino na BNCC visa garantir:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A repetição dos mesmos conteúdos em todos os anos</div>
+                                <div class="option correct">b) A progressão e continuidade da aprendizagem</div>
+                                <div class="option">c) A redução da carga horária dos estudantes</div>
+                                <div class="option">d) A eliminação de conteúdos considerados difíceis</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">14</span>
+                                As competências gerais da BNCC devem ser desenvolvidas:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas no Ensino Médio</div>
+                                <div class="option correct">b) Ao longo de toda a Educação Básica</div>
+                                <div class="option">c) Exclusivamente no Ensino Fundamental</div>
+                                <div class="option">d) Apenas em componentes curriculares específicos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">15</span>
+                                A organização por áreas de conhecimento na BNCC tem como objetivo:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Eliminar as disciplinas tradicionais</div>
+                                <div class="option correct">b) Promover a integração entre saberes afins</div>
+                                <div class="option">c) Reduzir o número de professores necessários</div>
+                                <div class="option">d) Simplificar o processo de avaliação</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 16-20 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">16</span>
+                                A BNCC estabelece que os currículos devem considerar:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas os conteúdos disciplinares tradicionais</div>
+                                <div class="option correct">b) As dimensões do trabalho, da ciência, da tecnologia e da cultura</div>
+                                <div class="option">c) Exclusivamente as avaliações em larga escala</div>
+                                <div class="option">d) A padronização completa do ensino nacional</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">17</span>
+                                A Proposta Curricular de Santa Catarina deve ser construída com:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Participação apenas dos gestores educacionais</div>
+                                <div class="option correct">b) Participação democrática de todos os envolvidos no processo educativo</div>
+                                <div class="option">c) Base exclusiva em diretrizes nacionais</div>
+                                <div class="option">d) Ignorando as características locais</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">18</span>
+                                A articulação entre a BNCC e os currículos estaduais deve garantir:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A cópia integral da BNCC sem adaptações</div>
+                                <div class="option correct">b) O respeito às diretrizes nacionais com consideração das realidades locais</div>
+                                <div class="option">c) A priorização exclusiva de conteúdos regionais</div>
+                                <div class="option">d) A eliminação de componentes curriculares da BNCC</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">19</span>
+                                Os documentos curriculares orientadores devem ser:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Estáticos e imutáveis</div>
+                                <div class="option correct">b) Dinâmicos e passíveis de revisão periódica</div>
+                                <div class="option">c) Aplicados sem considerar o contexto escolar</div>
+                                <div class="option">d) Utilizados apenas como referência teórica</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">20</span>
+                                A implementação da BNCC nas escolas requer:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas a substituição dos livros didáticos</div>
+                                <div class="option correct">b) Formação continuada dos professores e adaptação dos projetos pedagógicos</div>
+                                <div class="option">c) A manutenção das práticas pedagógicas tradicionais</div>
+                                <div class="option">d) A eliminação completa dos currículos anteriores</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tópico 3 - Gestão Democrática -->
+            <div class="topic-card" id="topic3">
+                <div class="topic-header" style="background-color: #3a6bc2;">
+                    Gestão Democrática e Princípios da Administração Pública
+                    <span class="question-count">20 questões</span>
+                </div>
+                <div class="topic-content">
+                    <div class="questions-grid">
+                        <!-- Questões 1-5 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">1</span>
+                                Os princípios constitucionais da administração pública são:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Eficiência, economicidade e efetividade</div>
+                                <div class="option correct">b) Legalidade, impessoalidade, moralidade, publicidade e eficiência</div>
+                                <div class="option">c) Transparência, participação e controle social</div>
+                                <div class="option">d) Democraticidade, economicidade e razoabilidade</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">2</span>
+                                O princípio da impessoalidade na administração pública significa que:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) O agente público pode agir com discricionariedade</div>
+                                <div class="option correct">b) O administrador deve tratar a todos sem preferências ou preconceitos</div>
+                                <div class="option">c) As decisões devem ser tomadas pessoalmente pelo gestor</div>
+                                <div class="option">d) Os cargos públicos são pessoais e intransferíveis</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">3</span>
+                                A gestão democrática na educação pressupõe:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Decisões centralizadas no diretor da escola</div>
+                                <div class="option correct">b) Participação da comunidade escolar nas decisões</div>
+                                <div class="option">c) Ausência de hierarquia na escola</div>
+                                <div class="option">d) Eliminação de normas e regulamentos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">4</span>
+                                São instâncias colegiadas de gestão democrática na escola, EXCETO:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Conselho escolar</div>
+                                <div class="option">b) Associação de pais e mestres</div>
+                                <div class="option correct">c) Diretoria executiva</div>
+                                <div class="option">d) Grêmio estudantil</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">5</span>
+                                O princípio da publicidade na administração pública determina que:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Todos os atos devem ser amplamente divulgados na mídia</div>
+                                <div class="option correct">b) Os atos administrativos devem ser tornados conhecidos do público</div>
+                                <div class="option">c) As reuniões administrativas devem ser abertas ao público</div>
+                                <div class="option">d) Os documentos públicos são de acesso irrestrito</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 6-10 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">6</span>
+                                A ética profissional no serviço público inclui:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Atender apenas aos superiores hierárquicos</div>
+                                <div class="option correct">b) Zelar pelo patrimônio público e tratar bem o cidadão</div>
+                                <div class="option">c) Priorizar interesses pessoais quando necessário</div>
+                                <div class="option">d) Manter sigilo sobre todas as atividades</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">7</span>
+                                O princípio da eficiência exige que o administrador público:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Sempre escolha a opção mais barata</div>
+                                <div class="option correct">b) Busque a melhor relação entre custo e benefício</div>
+                                <div class="option">c) Atenda apenas às demandas urgentes</div>
+                                <div class="option">d) Priorize a velocidade sobre a qualidade</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">8</span>
+                                A gestão democrática na educação é assegurada pela LDB através de:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Eleição direta para todos os cargos</div>
+                                <div class="option correct">b) Participação dos profissionais da educação na elaboração do projeto pedagógico</div>
+                                <div class="option">c) Ausência de hierarquia nas escolas</div>
+                                <div class="option">d) Autonomia completa das unidades escolares</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">9</span>
+                                O princípio da moralidade na administração pública refere-se a:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas à honestidade no trato do dinheiro público</div>
+                                <div class="option correct">b) Agir conforme não apenas a lei, mas também a ética e a boa-fé</div>
+                                <div class="option">c) Seguir rigorosamente os regulamentos internos</div>
+                                <div class="option">d) Manter conduta religiosa no ambiente de trabalho</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">10</span>
+                                Para relações interpessoais saudáveis no ambiente de trabalho, é importante:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Evitar conflitos a qualquer custo</div>
+                                <div class="option correct">b) Praticar a comunicação assertiva e o respeito às diferenças</div>
+                                <div class="option">c) Manter distância profissional dos colegas</div>
+                                <div class="option">d) Priorizar sempre as próprias opiniões</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 11-15 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">11</span>
+                                O princípio da legalidade na administração pública estabelece que:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) O administrador tem liberdade para agir conforme sua consciência</div>
+                                <div class="option correct">b) O administrador só pode fazer o que a lei autoriza</div>
+                                <div class="option">c) As leis podem ser interpretadas livremente pelo gestor</div>
+                                <div class="option">d) O interesse público prevalece sobre a lei</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">12</span>
+                                A gestão democrática nas escolas pressupõe:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Decisões centralizadas na figura do diretor</div>
+                                <div class="option correct">b) Participação da comunidade escolar no processo decisório</div>
+                                <div class="option">c) Eliminação completa da hierarquia funcional</div>
+                                <div class="option">d) Autonomia absoluta de cada professor</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">13</span>
+                                O Conselho Escolar é um órgão que tem como função:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Substituir a direção da escola em suas atribuições</div>
+                                <div class="option correct">b) Deliberar sobre questões político-pedagógicas da escola</div>
+                                <div class="option">c) Fiscalizar exclusivamente o trabalho dos professores</div>
+                                <div class="option">d) Executar as determinações da secretaria de educação</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">14</span>
+                                O princípio da publicidade está relacionado com:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) O sigilo das informações administrativas</div>
+                                <div class="option correct">b) A transparência dos atos da administração</div>
+                                <div class="option">c) A publicidade comercial de serviços públicos</div>
+                                <div class="option">d) A divulgação obrigatória na imprensa oficial</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">15</span>
+                                A ética no serviço público envolve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas o cumprimento das leis</div>
+                                <div class="option correct">b) Postura moral adequada e zelo pelo patrimônio público</div>
+                                <div class="option">c) Obediência irrestrita aos superiores hierárquicos</div>
+                                <div class="option">d) Manter segredo sobre todas as atividades</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 16-20 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">16</span>
+                                A gestão democrática na escola deve garantir:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A centralização das decisões no diretor</div>
+                                <div class="option correct">b) A participação de todos os segmentos da comunidade escolar</div>
+                                <div class="option">c) A eliminação de instâncias colegiadas</div>
+                                <div class="option">d) A autonomia absoluta de cada professor</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">17</span>
+                                O princípio da impessoalidade proíbe:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A identificação do servidor em seus atos</div>
+                                <div class="option correct">b) Privilégios ou perseguições a pessoas ou grupos</div>
+                                <div class="option">c) A delegação de competências</div>
+                                <div class="option">d) A publicidade dos atos administrativos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">18</span>
+                                A participação da comunidade na gestão escolar contribui para:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A diminuição do trabalho dos gestores</div>
+                                <div class="option correct">b) A democratização das decisões e a qualidade da educação</div>
+                                <div class="option">c) A eliminação de conflitos na escola</div>
+                                <div class="option">d) A redução dos custos operacionais</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">19</span>
+                                O princípio da eficiência exige do servidor público:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Rapidez acima de tudo em suas ações</div>
+                                <div class="option correct">b) Otimização dos recursos para melhor atendimento ao cidadão</div>
+                                <div class="option">c) Redução de custos a qualquer preço</div>
+                                <div class="option">d) Cumprimento estrito de prazos legais</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">20</span>
+                                A transparência na gestão pública é fundamental para:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Aumentar a burocracia administrativa</div>
+                                <div class="option correct">b) Fortalecer o controle social e combater a corrupção</div>
+                                <div class="option">c) Reduzir a participação popular</div>
+                                <div class="option">d) Limitar o acesso à informação</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tópico 4 - Tecnologias -->
+            <div class="topic-card" id="topic4">
+                <div class="topic-header" style="background-color: #4a7c59;">
+                    Tecnologias Digitais e Recursos Contemporâneos
+                    <span class="question-count">20 questões</span>
+                </div>
+                <div class="topic-content">
+                    <div class="questions-grid">
+                        <!-- Questões 1-5 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">1</span>
+                                As Tecnologias Digitais da Informação e Comunicação (TDICs) aplicadas à educação referem-se a:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas computadores e internet</div>
+                                <div class="option correct">b) Recursos tecnológicos que mediam processos de ensino e aprendizagem</div>
+                                <div class="option">c) Exclusivamente plataformas de ensino a distância</div>
+                                <div class="option">d) Equipamentos de última geração para escolas</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">2</span>
+                                O letramento digital compreende:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas saber usar o computador</div>
+                                <div class="option correct">b) Capacidade de usar tecnologias para resolver problemas e comunicar-se</div>
+                                <div class="option">c) Conhecimento avançado de programação</div>
+                                <div class="option">d) Habilidade para consertar equipamentos eletrônicos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">3</span>
+                                A cultura digital na escola implica:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Substituir completamente os métodos tradicionais</div>
+                                <div class="option correct">b) Integrar criticamente as tecnologias às práticas pedagógicas</div>
+                                <div class="option">c) Ensinar apenas conteúdos de informática</div>
+                                <div class="option">d) Manter as tecnologias restritas ao laboratório de informática</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">4</span>
+                                Plataformas educacionais digitais são ferramentas que:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Substituem o professor em sala de aula</div>
+                                <div class="option correct">b) Mediam processos de ensino e aprendizagem de forma interativa</div>
+                                <div class="option">c) Servem apenas para disponibilizar conteúdos</div>
+                                <div class="option">d) São utilizadas exclusivamente no ensino a distância</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">5</span>
+                                Um desafio pedagógico no uso de tecnologias digitais é:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A falta de equipamentos nas escolas</div>
+                                <div class="option correct">b) Integrar efetivamente as tecnologias ao currículo</div>
+                                <div class="option">c) Manter os estudantes desconectados</div>
+                                <div class="option">d) Eliminar completamente os livros didáticos</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 6-10 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">6</span>
+                                As TDICs podem potencializar a aprendizagem através de:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas tornar as aulas mais divertidas</div>
+                                <div class="option correct">b) Possibilitar diferentes formas de representação do conhecimento</div>
+                                <div class="option">c) Substituir a interação presencial</div>
+                                <div class="option">d) Reduzir o trabalho do professor</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">7</span>
+                                O uso crítico das tecnologias na educação requer:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Aceitação irrestrita de todas as inovações</div>
+                                <div class="option correct">b) Reflexão sobre seus impactos e finalidades educativas</div>
+                                <div class="option">c) Rejeição de ferramentas comerciais</div>
+                                <div class="option">d) Uso apenas de softwares livres</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">8</span>
+                                A BNCC inclui competências relacionadas à cultura digital, como:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Saber programar computadores</div>
+                                <div class="option correct">b) Utilizar tecnologias digitais de forma crítica, significativa e ética</div>
+                                <div class="option">c) Conhecer todos os aplicativos educacionais</div>
+                                <div class="option">d) Dominar equipamentos tecnológicos avançados</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">9</span>
+                                Recursos educacionais digitais abertos são importantes porque:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) São sempre de melhor qualidade</div>
+                                <div class="option correct">b) Permitem acesso e adaptação por qualquer usuário</div>
+                                <div class="option">c) Substituem os materiais didáticos tradicionais</div>
+                                <div class="option">d) Exigem menos conhecimento técnico para uso</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">10</span>
+                                A formação docente para uso de tecnologias deve priorizar:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas o domínio técnico dos equipamentos</div>
+                                <div class="option correct">b) A integração pedagógica das tecnologias ao currículo</div>
+                                <div class="option">c) Conhecimento sobre manutenção de equipamentos</div>
+                                <div class="option">d) Uso exclusivo de plataformas específicas</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 11-15 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">11</span>
+                                O ensino híbrido caracteriza-se por:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Substituir completamente o ensino presencial</div>
+                                <div class="option correct">b) Combinar atividades presenciais e online de forma integrada</div>
+                                <div class="option">c) Utilizar apenas vídeos e materiais digitais</div>
+                                <div class="option">d) Eliminar a necessidade de planejamento pedagógico</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">12</span>
+                                A gamificação na educação consiste em:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Transformar todo o conteúdo em jogos</div>
+                                <div class="option correct">b) Aplicar elementos de jogos em contextos de aprendizagem</div>
+                                <div class="option">c) Substituir avaliações por competições</div>
+                                <div class="option">d) Priorizar o entretenimento sobre o conteúdo</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">13</span>
+                                As ferramentas de colaboração online permitem:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas a comunicação entre professores e alunos</div>
+                                <div class="option correct">b) Trabalho cooperativo e produção coletiva de conhecimento</div>
+                                <div class="option">c) Substituir completamente o trabalho em grupo presencial</div>
+                                <div class="option">d) Eliminar a necessidade de interação face a face</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">14</span>
+                                A curadoria digital na educação refere-se a:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Coletar o máximo possível de recursos online</div>
+                                <div class="option correct">b) Selecionar, organizar e contextualizar recursos digitais relevantes</div>
+                                <div class="option">c) Criar exclusivamente conteúdos originais</div>
+                                <div class="option">d) Substituir os materiais didáticos tradicionais</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">15</span>
+                                A acessibilidade digital na educação visa:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Disponibilizar equipamentos para todos os alunos</div>
+                                <div class="option correct">b) Garantir que recursos digitais sejam usáveis por pessoas com deficiência</div>
+                                <div class="option">c) Reduzir custos com materiais impressos</div>
+                                <div class="option">d) Padronizar o uso de tecnologias em todas as escolas</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 16-20 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">16</span>
+                                A cultura maker na educação estimula:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas o uso de impressoras 3D</div>
+                                <div class="option correct">b) A aprendizagem baseada na criação e na experimentação</div>
+                                <div class="option">c) A substituição de laboratórios por espaços maker</div>
+                                <div class="option">d) O ensino exclusivamente prático</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">17</span>
+                                O pensamento computacional na educação básica desenvolve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas habilidades de programação</div>
+                                <div class="option correct">b) Capacidades de resolução de problemas de forma sistemática</div>
+                                <div class="option">c) Conhecimento específico sobre hardware</div>
+                                <div class="option">d) Competências exclusivamente técnicas</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">18</span>
+                                As redes sociais educacionais diferenciam-se das convencionais por:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Terem mais recursos tecnológicos</div>
+                                <div class="option correct">b) Focarem em objetivos pedagógicos e garantirem segurança digital</div>
+                                <div class="option">c) Serem gratuitas para instituições de ensino</div>
+                                <div class="option">d) Eliminarem completamente os riscos de uso inadequado</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">19</span>
+                                A avaliação por meio de tecnologias digitais permite:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas aplicar provas online</div>
+                                <div class="option correct">b) Diversificar instrumentos e obter feedback imediato</div>
+                                <div class="option">c) Substituir completamente a avaliação presencial</div>
+                                <div class="option">d) Eliminar a subjetividade nas correções</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">20</span>
+                                A inclusão digital na escola deve considerar:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas o acesso aos equipamentos</div>
+                                <div class="option correct">b) Acesso, uso crítico e produção de conteúdo digital</div>
+                                <div class="option">c) A uniformização do uso de tecnologias</div>
+                                <div class="option">d) A substituição de métodos tradicionais</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tópico 5 - Diversidade -->
+            <div class="topic-card" id="topic5">
+                <div class="topic-header" style="background-color: #6ba368;">
+                    Diversidade, Direitos Humanos e Saúde na Escola
+                    <span class="question-count">20 questões</span>
+                </div>
+                <div class="topic-content">
+                    <div class="questions-grid">
+                        <!-- Questões 1-5 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">1</span>
+                                A educação em direitos humanos tem como objetivo:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Ensinar apenas sobre a Declaração Universal dos Direitos Humanos</div>
+                                <div class="option correct">b) Formar cidadãos conscientes de seus direitos e deveres</div>
+                                <div class="option">c) Substituir o ensino de história e geografia</div>
+                                <div class="option">d) Focar apenas nos direitos das crianças</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">2</span>
+                                A Lei nº 10.639/03 estabelece a obrigatoriedade do ensino de:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) História geral da África</div>
+                                <div class="option correct">b) História e cultura afro-brasileira</div>
+                                <div class="option">c) Apenas a história da escravidão no Brasil</div>
+                                <div class="option">d) Cultura indígena brasileira</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">3</span>
+                                A educação para as relações étnico-raciais deve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Tratar todos como iguais, ignorando as diferenças</div>
+                                <div class="option correct">b) Valorizar a diversidade e combater o racismo</div>
+                                <div class="option">c) Ensinar apenas sobre as culturas dominantes</div>
+                                <div class="option">d) Manter-se como conteúdo opcional</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">4</span>
+                                A saúde mental no contexto escolar envolve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas identificar alunos com transtornos</div>
+                                <div class="option correct">b) Promover acolhimento, prevenção e cuidado integral</div>
+                                <div class="option">c) Encaminhar todos os casos para profissionais especializados</div>
+                                <div class="option">d) Ignorar questões emocionais para focar no conteúdo</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">5</span>
+                                Competências socioemocionais incluem:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas habilidades de comunicação</div>
+                                <div class="option correct">b) Autoconhecimento, autorregulação, empatia e habilidades sociais</div>
+                                <div class="option">c) Exclusivamente inteligência emocional</div>
+                                <div class="option">d) Capacidades técnicas e operacionais</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 6-10 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">6</span>
+                                A Lei nº 11.645/08 tornou obrigatório o ensino de:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) História da África</div>
+                                <div class="option correct">b) História e cultura afro-brasileira e indígena</div>
+                                <div class="option">c) Cultura indígena apenas nas regiões com presença indígena</div>
+                                <div class="option">d) História dos povos africanos escravizados</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">7</span>
+                                A diversidade como princípio formativo significa:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Tratar todos os alunos exatamente da mesma forma</div>
+                                <div class="option correct">b) Reconhecer e valorizar as diferenças no processo educativo</div>
+                                <div class="option">c) Criar turmas separadas por características específicas</div>
+                                <div class="option">d) Ignorar as particularidades culturais dos estudantes</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">8</span>
+                                A autorregulação como competência socioemocional refere-se a:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Controlar o comportamento dos outros</div>
+                                <div class="option correct">b) Gerenciar próprias emoções e comportamentos</div>
+                                <div class="option">c) Seguir regras impostas externamente</div>
+                                <div class="option">d) Manter sempre a mesma rotina</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">9</span>
+                                A empatia no contexto escolar é importante porque:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Permite evitar conflitos a qualquer custo</div>
+                                <div class="option correct">b) Facilita a compreensão das perspectivas dos outros</div>
+                                <div class="option">c) Garante que todos pensem da mesma forma</div>
+                                <div class="option">d) Substitui a necessidade de estabelecer regras</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">10</span>
+                                A educação para a cidadania deve promover:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas o conhecimento sobre as instituições políticas</div>
+                                <div class="option correct">b) Participação ativa e responsável na sociedade</div>
+                                <div class="option">c) Obediência irrestrita às leis</div>
+                                <div class="option">d) Conformismo com a realidade social</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 11-15 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">11</span>
+                                O bullying na escola deve ser enfrentado através de:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas punição dos agressores</div>
+                                <div class="option correct">b) Prevenção, conscientização e ações educativas</div>
+                                <div class="option">c) Ignorar casos considerados leves</div>
+                                <div class="option">d) Transferência dos alunos envolvidos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">12</span>
+                                A educação inclusiva pressupõe:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Atendimento especializado apenas em salas separadas</div>
+                                <div class="option correct">b) Adaptação do sistema educacional para atender a todos</div>
+                                <div class="option">c) Que alunos com deficiência frequentem escolas especiais</div>
+                                <div class="option">d) Uniformização do ensino para todos os estudantes</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">13</span>
+                                A educação para a diversidade sexual e de gênero visa:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Impor um único modelo de comportamento</div>
+                                <div class="option correct">b) Respeitar as diferentes identidades e combater a discriminação</div>
+                                <div class="option">c) Substituir a educação familiar sobre sexualidade</div>
+                                <div class="option">d) Ignorar as questões de gênero na escola</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">14</span>
+                                A promoção da saúde na escola deve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Focar apenas em aspectos físicos</div>
+                                <div class="option correct">b) Abordar dimensões física, mental e social do bem-estar</div>
+                                <div class="option">c) Substituir o trabalho de profissionais de saúde</div>
+                                <div class="option">d) Ser responsabilidade exclusiva da família</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">15</span>
+                                A educação em direitos humanos na escola deve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Ser tratada como conteúdo transversal</div>
+                                <div class="option correct">b) Pervadir todas as práticas e relações escolares</div>
+                                <div class="option">c) Restringir-se ao ensino de Ética e Cidadania</div>
+                                <div class="option">d) Ser abordada apenas em situações de conflito</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 16-20 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">16</span>
+                                A escola como espaço de promoção da igualdade racial deve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Ignorar as diferenças étnico-raciais</div>
+                                <div class="option correct">b) Valorizar a diversidade e combater o racismo</div>
+                                <div class="option">c) Tratar todos os alunos de forma idêntica</div>
+                                <div class="option">d) Manter conteúdos exclusivamente eurocêntricos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">17</span>
+                                A educação para a sustentabilidade envolve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas atividades de reciclagem</div>
+                                <div class="option correct">b) Desenvolvimento de consciência socioambiental</div>
+                                <div class="option">c) Substituição de conteúdos tradicionais</div>
+                                <div class="option">d) Foco exclusivo em problemas globais</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">18</span>
+                                A prevenção ao uso de drogas na escola deve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Focar apenas em informações sobre os riscos</div>
+                                <div class="option correct">b) Desenvolver habilidades de vida e fatores de proteção</div>
+                                <div class="option">c) Responsabilizar exclusivamente a família</div>
+                                <div class="option">d) Evitar o tema para não despertar curiosidade</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">19</span>
+                                A mediação de conflitos na escola tem como objetivo:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Estabelecer culpados e aplicar punições</div>
+                                <div class="option correct">b) Restaurar relações e encontrar soluções consensuais</div>
+                                <div class="option">c) Evitar que os conflitos cheguem à direção</div>
+                                <div class="option">d) Manter a ordem a qualquer custo</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">20</span>
+                                A valorização da diversidade cultural na escola contribui para:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Manter tradições culturais isoladas</div>
+                                <div class="option correct">b) Construir uma sociedade mais democrática e respeitosa</div>
+                                <div class="option">c) Substituir a cultura dominante</div>
+                                <div class="option">d) Eliminar diferenças entre os estudantes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tópico 6 - Contextos -->
+            <div class="topic-card" id="topic6">
+                <div class="topic-header" style="background-color: #8db580;">
+                    Contextos e Realidades: Mundo, Brasil e Santa Catarina
+                    <span class="question-count">20 questões</span>
+                </div>
+                <div class="topic-content">
+                    <div class="questions-grid">
+                        <!-- Questões 1-5 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">1</span>
+                                Santa Catarina caracteriza-se pela diversidade cultural resultante de:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas da colonização portuguesa</div>
+                                <div class="option correct">b) Colonização por diferentes grupos étnicos europeus</div>
+                                <div class="option">c) Predominância de uma única cultura regional</div>
+                                <div class="option">d) Ausência de influência indígena e africana</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">2</span>
+                                Um aspecto relevante da economia catarinense é:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Dependência exclusiva do setor primário</div>
+                                <div class="option correct">b) Diversificação com forte presença industrial</div>
+                                <div class="option">c) Predominância do setor de serviços</div>
+                                <div class="option">d) Economia basicamente agrícola</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">3</span>
+                                No contexto brasileiro contemporâneo, um desafio educacional significativo é:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A falta de legislação educacional</div>
+                                <div class="option correct">b) As desigualdades regionais e sociais no acesso à educação</div>
+                                <div class="option">c) A inexistência de diretrizes curriculares</div>
+                                <div class="option">d) A uniformidade do sistema educacional</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">4</span>
+                                A posição geográfica de Santa Catarina no contexto nacional é:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Região Norte do país</div>
+                                <div class="option correct">b) Região Sul, com costa no Oceano Atlântico</div>
+                                <div class="option">c) Região Centro-Oeste, sem litoral</div>
+                                <div class="option">d) Região Nordeste, com clima tropical</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">5</span>
+                                Um aspecto histórico relevante para compreender a educação no Brasil é:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A ausência de influência religiosa na educação</div>
+                                <div class="option correct">b) O processo de democratização do acesso à escola</div>
+                                <div class="option">c) A manutenção do mesmo sistema educacional desde a colônia</div>
+                                <div class="option">d) A priorização constante da educação pública</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 6-10 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">6</span>
+                                No contexto mundial, a educação tem sido impactada por:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Apenas por fatores econômicos</div>
+                                <div class="option correct">b) Processos de globalização e transformações tecnológicas</div>
+                                <div class="option">c) Manutenção dos modelos tradicionais de ensino</div>
+                                <div class="option">d) Isolamento cultural entre os países</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">7</span>
+                                A cultura catarinense é marcada por:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Homogeneidade cultural em todo o estado</div>
+                                <div class="option correct">b) Diversidade com forte influência de tradições europeias</div>
+                                <div class="option">c) Ausência de manifestações culturais próprias</div>
+                                <div class="option">d) Predominância exclusiva da cultura portuguesa</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">8</span>
+                                Um aspecto político relevante para a educação brasileira é:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) A centralização exclusiva nas decisões do governo federal</div>
+                                <div class="option correct">b) O regime de colaboração entre União, estados e municípios</div>
+                                <div class="option">c) A autonomia completa de cada escola</div>
+                                <div class="option">d) A ausência de políticas educacionais nacionais</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">9</span>
+                                As transformações sociais contemporâneas exigem da educação:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Manutenção dos métodos tradicionais de ensino</div>
+                                <div class="option correct">b) Adaptação às novas realidades e demandas sociais</div>
+                                <div class="option">c) Isolamento em relação às mudanças externas</div>
+                                <div class="option">d) Rejeição de influências culturais externas</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">10</span>
+                                A compreensão das dinâmicas regionais é importante para a educação porque:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Permite ignorar as diretrizes nacionais</div>
+                                <div class="option correct">b) Facilita a contextualização dos conteúdos à realidade local</div>
+                                <div class="option">c) Justifica a manutenção de desigualdades</div>
+                                <div class="option">d) Substitui a necessidade de conhecimentos universais</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 11-15 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">11</span>
+                                O processo de urbanização no Brasil impactou a educação através:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Da diminuição da demanda por escolas</div>
+                                <div class="option correct">b) Da necessidade de expansão da rede escolar nas cidades</div>
+                                <div class="option">c) Da priorização do ensino rural</div>
+                                <div class="option">d) Da redução das desigualdades educacionais</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">12</span>
+                                A região Sul do Brasil caracteriza-se por:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Predominância do clima equatorial</div>
+                                <div class="option correct">b) Desenvolvimento industrial e diversidade cultural</div>
+                                <div class="option">c) Economia baseada exclusivamente no extrativismo</div>
+                                <div class="option">d) Homogeneidade étnica e cultural</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">13</span>
+                                As migrações internas no Brasil influenciaram a educação por:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Diminuírem a diversidade cultural nas escolas</div>
+                                <div class="option correct">b) Criarem demandas específicas em diferentes regiões</div>
+                                <div class="option">c) Uniformizarem as práticas educacionais</div>
+                                <div class="option">d) Reduzirem a necessidade de investimento em educação</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">14</span>
+                                O federalismo brasileiro na educação se manifesta através:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Da centralização total no governo federal</div>
+                                <div class="option correct">b) Da repartição de competências entre União, estados e municípios</div>
+                                <div class="option">c) Da autonomia absoluta de cada escola</div>
+                                <div class="option">d) Da uniformização curricular em todo o território</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">15</span>
+                                A globalização afetou a educação principalmente através:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Da eliminação das diferenças culturais</div>
+                                <div class="option correct">b) Da circulação de informações e modelos educacionais</div>
+                                <div class="option">c) Da padronização completa dos sistemas educativos</div>
+                                <div class="option">d) Da redução da importância da educação formal</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Questões 16-20 -->
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">16</span>
+                                A industrialização em Santa Catarina caracterizou-se por:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Concentração em um único polo industrial</div>
+                                <div class="option correct">b) Diversificação e descentralização industrial</div>
+                                <div class="option">c) Ausência de setor industrial significativo</div>
+                                <div class="option">d) Dependência exclusiva de indústrias estatais</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">17</span>
+                                As desigualdades regionais no Brasil refletem-se na educação através:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Da uniformidade de qualidade em todo o país</div>
+                                <div class="option correct">b) De diferenças no acesso e na qualidade do ensino</div>
+                                <div class="option">c) Da priorização igualitária de investimentos</div>
+                                <div class="option">d) Da inexistência de políticas compensatórias</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">18</span>
+                                O turismo em Santa Catarina representa:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Atividade econômica irrelevante</div>
+                                <div class="option correct">b] Importante fonte de recursos e desenvolvimento regional</div>
+                                <div class="option">c) Ameaça à preservação ambiental</div>
+                                <div class="option">d) Setor em declínio constante</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">19</span>
+                                A educação no contexto das transformações do mundo do trabalho deve:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) Manter currículos tradicionais imutáveis</div>
+                                <div class="option correct">b) Desenvolver competências para a sociedade do conhecimento</div>
+                                <div class="option">c) Focar apenas em habilidades técnicas específicas</div>
+                                <div class="option">d) Ignorar as demandas do mercado de trabalho</div>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <div class="question-text">
+                                <span class="question-number">20</span>
+                                A posição estratégica de Santa Catarina no Mercosul favorece:
+                            </div>
+                            <div class="options">
+                                <div class="option">a) O isolamento econômico da região</div>
+                                <div class="option correct">b) O intercâmbio cultural e comercial com países vizinhos</div>
+                                <div class="option">c) A diminuição da importância do porto de São Francisco do Sul</div>
+                                <div class="option">d) A redução das relações internacionais do estado</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Mapa Mental para Estudo - Conhecimentos Gerais - FURB/SC</p>
+            <p>Use estas questões para revisar os conteúdos e testar seus conhecimentos para o concurso</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const topicCards = document.querySelectorAll('.topic-card');
+            const questions = document.querySelectorAll('.question');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            const expandAllBtn = document.getElementById('expand-all');
+            const collapseAllBtn = document.getElementById('collapse-all');
+            const showAnswersBtn = document.getElementById('show-answers');
+            const hideAnswersBtn = document.getElementById('hide-answers');
+            const searchInput = document.getElementById('search');
+            const progressBar = document.getElementById('progress');
+            
+            // Contador de questões respondidas
+            let answeredQuestions = 0;
+            const totalQuestions = questions.length;
+            
+            // Atualizar barra de progresso
+            function updateProgress() {
+                const progress = (answeredQuestions / totalQuestions) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Adiciona evento de clique para cada card de tópico
+            topicCards.forEach(card => {
+                card.querySelector('.topic-header').addEventListener('click', function() {
+                    card.classList.toggle('active');
+                });
+            });
+            
+            // Adiciona evento de clique para cada questão
+            questions.forEach(question => {
+                question.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    
+                    // Contabiliza como respondida se estiver ativa
+                    if (this.classList.contains('active')) {
+                        answeredQuestions++;
+                    } else {
+                        answeredQuestions--;
+                    }
+                    
+                    updateProgress();
+                });
+            });
+            
+            // Navegação por tópicos
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const topic = this.getAttribute('data-topic');
+                    
+                    // Atualiza botão ativo
+                    navBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostra/oculta tópicos conforme seleção
+                    if (topic === 'all') {
+                        topicCards.forEach(card => card.style.display = 'block');
+                    } else {
+                        topicCards.forEach(card => {
+                            if (card.id === topic) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Expande todos os cards
+            expandAllBtn.addEventListener('click', function() {
+                topicCards.forEach(card => {
+                    card.classList.add('active');
+                });
+                questions.forEach(question => {
+                    question.classList.add('active');
+                    answeredQuestions = totalQuestions;
+                });
+                updateProgress();
+            });
+            
+            // Recolhe todos os cards
+            collapseAllBtn.addEventListener('click', function() {
+                topicCards.forEach(card => {
+                    card.classList.remove('active');
+                });
+                questions.forEach(question => {
+                    question.classList.remove('active');
+                    answeredQuestions = 0;
+                });
+                updateProgress();
+            });
+            
+            // Mostrar respostas
+            showAnswersBtn.addEventListener('click', function() {
+                document.querySelectorAll('.correct').forEach(correct => {
+                    correct.style.backgroundColor = '#e8f5e9';
+                    correct.style.borderLeft = '3px solid #4caf50';
+                });
+            });
+            
+            // Ocultar respostas
+            hideAnswersBtn.addEventListener('click', function() {
+                document.querySelectorAll('.correct').forEach(correct => {
+                    correct.style.backgroundColor = '';
+                    correct.style.borderLeft = '';
+                });
+            });
+            
+            // Funcionalidade de busca
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                questions.forEach(question => {
+                    const questionText = question.querySelector('.question-text').textContent.toLowerCase();
+                    
+                    if (questionText.includes(searchTerm)) {
+                        question.style.display = 'block';
+                        
+                        // Destacar termo pesquisado
+                        if (searchTerm) {
+                            const regex = new RegExp(`(${searchTerm})`, 'gi');
+                            question.querySelector('.question-text').innerHTML = 
+                                question.querySelector('.question-text').textContent.replace(regex, '<span class="highlight">$1</span>');
+                        }
+                    } else {
+                        question.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Inicializar barra de progresso
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
